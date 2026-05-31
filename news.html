@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>最新情報 | 株式会社アンビタス</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <a href="index.html" class="brand-link">
+          <img src="assets/images/Ambitus_logo.png" alt="Ambitus ロゴ" class="logo" />
+        </a>
+      </div>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="services.html">事業内容</a>
+        <a href="about.html">会社概要</a>
+        <a href="news.html" class="nav-active">最新情報</a>
+      </nav>
+      <button class="hamburger" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="btn btn-primary" href="contact.html">お問い合わせ</a>
+    </header>
+
+    <main>
+
+      <!-- ページヒーロー -->
+      <section class="page-hero">
+        <p class="page-label">最新情報 / Latest News</p>
+        <h1>お知らせ・最新情報</h1>
+        <p class="page-intro">株式会社アンビタスからのお知らせ、サービス情報、プレスリリースなどをご覧いただけます。</p>
+      </section>
+
+      <!-- ニュース一覧 -->
+      <section class="news-page-section">
+        <div class="news-page-inner">
+
+          <!-- カテゴリフィルター -->
+          <div class="news-filter reveal">
+            <button class="filter-btn filter-btn-active" data-filter="all">すべて</button>
+            <button class="filter-btn" data-filter="info">お知らせ</button>
+            <button class="filter-btn" data-filter="service">サービス</button>
+            <button class="filter-btn" data-filter="press">プレスリリース</button>
+          </div>
+
+          <!-- ニュース一覧リスト -->
+          <div class="news-page-list reveal">
+
+            <article class="news-page-item" data-category="info">
+              <div class="news-page-meta">
+                <time class="news-date" datetime="2026-05-01">2026.05.01</time>
+                <span class="news-tag news-tag-info">お知らせ</span>
+              </div>
+              <div class="news-page-body">
+                <a href="news-001.html" class="news-page-title">株式会社アンビタス、コーポレートサイトをリニューアルしました</a>
+                <p class="news-page-excerpt">より使いやすく、情報を分かりやすくお伝えするため、コーポレートサイトを全面リニューアルいたしました。今後もコンテンツの拡充を進めてまいります。</p>
+              </div>
+              <span class="news-page-arrow">→</span>
+            </article>
+
+            <article class="news-page-item" data-category="service">
+              <div class="news-page-meta">
+                <time class="news-date" datetime="2026-04-15">2026.04.15</time>
+                <span class="news-tag news-tag-service">サービス</span>
+              </div>
+              <div class="news-page-body">
+                <a href="news-002.html" class="news-page-title">商社機能・流通支援サービスの提供を開始いたしました</a>
+                <p class="news-page-excerpt">国内外の商品調達・販路開拓・サプライチェーン最適化を包括的に支援する「商社機能・流通支援」サービスの提供を開始しました。</p>
+              </div>
+              <span class="news-page-arrow">→</span>
+            </article>
+
+            <article class="news-page-item" data-category="press">
+              <div class="news-page-meta">
+                <time class="news-date" datetime="2026-04-01">2026.04.01</time>
+                <span class="news-tag news-tag-press">プレスリリース</span>
+              </div>
+              <div class="news-page-body">
+                <a href="news-003.html" class="news-page-title">株式会社アンビタス設立のご挨拶</a>
+                <p class="news-page-excerpt">この度、株式会社アンビタスを設立いたしました。「ITを活用し世の中をより豊かにする」という理念のもと、商社機能とITの融合により新たなビジネス価値を創出してまいります。</p>
+              </div>
+              <span class="news-page-arrow">→</span>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a href="index.html" class="brand-link">
+          <img src="assets/images/Ambitus_logo.png" alt="Ambitus ロゴ" class="footer-logo" />
+        </a>
+        <div class="footer-info">
+          <p class="footer-company">株式会社アンビタス</p>
+          <address class="footer-address">
+            〒104-0061<br>
+            東京都中央区銀座6丁目13-16<br>
+            銀座ウォールビル5階
+          </address>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 株式会社アンビタス　IT×商社で、未来を豊かに。</p>
+    </footer>
+  </div>
+  <script src="assets/js/script.js" defer></script>
+  <script>
+  (function () {
+    const btns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.news-page-item');
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btns.forEach(function (b) { b.classList.remove('filter-btn-active'); });
+        btn.classList.add('filter-btn-active');
+
+        const filter = btn.dataset.filter;
+        items.forEach(function (item) {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = '';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
